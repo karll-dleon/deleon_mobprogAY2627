@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../models/post_item.dart';
+import 'custom_info.dart';
 import 'custom_text.dart';
 
-class NewsfeedCard extends StatefulWidget {
-  const NewsfeedCard({super.key, required this.postItem});
+class PostCard extends StatefulWidget {
+  const PostCard({
+    super.key,
+    required this.postItem,
+    this.showCommentBox = false,
+  });
 
   final PostItem postItem;
+  final bool showCommentBox;
 
   @override
-  State<NewsfeedCard> createState() => _NewsfeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsfeedCardState extends State<NewsfeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _likes;
   bool _isLiked = false;
 
@@ -37,23 +43,16 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
       child: Icon(Icons.person, color: APP_PRIMARY, size: 20.sp),
     );
 
-    if (item.avatarPath == null || item.avatarPath!.trim().isEmpty) {
+    if (item.avatarPath.trim().isEmpty) {
       return fallbackAvatar;
     }
 
     return ClipOval(
-      child: Image.asset(
-        item.avatarPath!,
+      child: buildAdaptiveImage(
+        source: item.avatarPath,
         width: 36.r,
         height: 36.r,
-        fit: BoxFit.cover,
-        errorBuilder: (
-          BuildContext context,
-          Object error,
-          StackTrace? stackTrace,
-        ) {
-          return fallbackAvatar;
-        },
+        fallback: fallbackAvatar,
       ),
     );
   }
@@ -83,9 +82,30 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
     );
   }
 
+  Widget _buildPostMedia(PostItem item) {
+    final Widget fallbackMedia = item.hasPlaceholder
+        ? _buildPlaceholderBox(item.placeholderLabel)
+        : const SizedBox.shrink();
+
+    if (item.imagePath.trim().isEmpty) {
+      return fallbackMedia;
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8.r),
+      child: buildAdaptiveImage(
+        source: item.imagePath,
+        width: double.infinity,
+        height: 180.h,
+        fallback: fallbackMedia,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final PostItem item = widget.postItem;
+    final Widget mediaWidget = _buildPostMedia(item);
 
     return Card(
       margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
@@ -124,27 +144,9 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
             ),
             SizedBox(height: 10.h),
             CustomFont(text: item.content, fontSize: 14, color: APP_TEXT_DARK),
-            if (item.imagePath != null) ...[
+            if (mediaWidget is! SizedBox) ...[
               SizedBox(height: 10.h),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  item.imagePath!,
-                  height: 180.h,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (
-                    BuildContext context,
-                    Object error,
-                    StackTrace? stackTrace,
-                  ) {
-                    return _buildPlaceholderBox(item.placeholderLabel);
-                  },
-                ),
-              ),
-            ] else if (item.hasPlaceholder) ...[
-              SizedBox(height: 10.h),
-              _buildPlaceholderBox(item.placeholderLabel),
+              mediaWidget,
             ],
             SizedBox(height: 10.h),
             const Divider(height: 1),
@@ -197,6 +199,21 @@ class _NewsfeedCardState extends State<NewsfeedCard> {
                 ),
               ],
             ),
+            if (widget.showCommentBox) ...[
+              SizedBox(height: 8.h),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                decoration: BoxDecoration(
+                  color: APP_BACKGROUND,
+                  borderRadius: BorderRadius.circular(20.r),
+                ),
+                child: const CustomFont(
+                  text: 'Write a comment...',
+                  fontSize: 12,
+                  color: APP_TEXT_MUTED,
+                ),
+              ),
+            ],
           ],
         ),
       ),

@@ -8,8 +8,8 @@ class PostItem {
     required this.commentsCount,
     required this.sharesCount,
     required this.hasPlaceholder,
-    this.avatarPath,
-    this.imagePath,
+    this.avatarPath = '',
+    this.imagePath = '',
     this.placeholderLabel = 'PBB Collab 3.0 Media Placeholder',
   });
 
@@ -21,8 +21,8 @@ class PostItem {
   final int commentsCount;
   final int sharesCount;
   final bool hasPlaceholder;
-  final String? avatarPath;
-  final String? imagePath;
+  final String avatarPath;
+  final String imagePath;
   final String placeholderLabel;
 }
 
@@ -37,7 +37,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 390,
     sharesCount: 215,
     hasPlaceholder: false,
-    avatarPath: 'assets/images/kuya.png',
+    avatarPath: 'assets/images/avatars/kuya.png',
   ),
   PostItem(
     id: 2,
@@ -49,7 +49,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 274,
     sharesCount: 98,
     hasPlaceholder: true,
-    avatarPath: 'assets/images/allen.png',
+    avatarPath: 'assets/images/avatars/allen.png',
     imagePath: 'assets/images/allen_birthday.png',
     placeholderLabel: 'Allen Birthday Celebration Photo Placeholder',
   ),
@@ -63,7 +63,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 210,
     sharesCount: 132,
     hasPlaceholder: true,
-    avatarPath: 'assets/images/lexi.png',
+    avatarPath: 'assets/images/avatars/lexi.png',
     imagePath: 'assets/images/lexi_house_entry.png',
     placeholderLabel: 'Lexi Gonzales House Entry Placeholder',
   ),
@@ -77,7 +77,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 145,
     sharesCount: 64,
     hasPlaceholder: false,
-    avatarPath: 'assets/images/eugene.png',
+    avatarPath: 'assets/images/avatars/eugene.png',
   ),
   PostItem(
     id: 5,
@@ -89,7 +89,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 302,
     sharesCount: 188,
     hasPlaceholder: true,
-    avatarPath: 'assets/images/gehlee.png',
+    avatarPath: 'assets/images/avatars/gehlee.png',
     imagePath: 'assets/images/gehlee_street_swag.png',
     placeholderLabel: 'Pinoy Street Swag Task Placeholder',
   ),
@@ -103,7 +103,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 119,
     sharesCount: 52,
     hasPlaceholder: false,
-    avatarPath: 'assets/images/jeo.png',
+    avatarPath: 'assets/images/avatars/jeo.png',
   ),
   PostItem(
     id: 7,
@@ -115,7 +115,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 164,
     sharesCount: 77,
     hasPlaceholder: true,
-    avatarPath: 'assets/images/race.png',
+    avatarPath: 'assets/images/avatars/race.png',
     imagePath: 'assets/images/race_matias_intro.png',
     placeholderLabel: 'Race Matias Intro Card Placeholder',
   ),
@@ -129,7 +129,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 96,
     sharesCount: 41,
     hasPlaceholder: false,
-    avatarPath: 'assets/images/victoria.png',
+    avatarPath: 'assets/images/avatars/victoria.png',
   ),
   PostItem(
     id: 9,
@@ -141,7 +141,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 183,
     sharesCount: 89,
     hasPlaceholder: false,
-    avatarPath: 'assets/images/raheel.png',
+    avatarPath: 'assets/images/avatars/raheel.png',
   ),
   PostItem(
     id: 10,
@@ -153,7 +153,7 @@ const List<PostItem> kSamplePosts = [
     commentsCount: 428,
     sharesCount: 310,
     hasPlaceholder: true,
-    avatarPath: 'assets/images/pbb.png',
+    avatarPath: 'assets/images/avatars/pbb.png',
     imagePath: 'assets/images/pbb_collab_update_banner.png',
     placeholderLabel: 'PBB Collab 3.0 Official Update Banner Placeholder',
   ),

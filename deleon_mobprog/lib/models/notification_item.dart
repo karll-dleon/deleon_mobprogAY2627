@@ -5,6 +5,7 @@ class NotificationItem {
     required this.post,
     required this.description,
     required this.isUnread,
+    this.imageUrl = '',
   });
 
   final int id;
@@ -12,6 +13,7 @@ class NotificationItem {
   final String post;
   final String description;
   final bool isUnread;
+  final String imageUrl;
 }
 
 const List<NotificationItem> kSampleNotifications = [
@@ -21,6 +23,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Day 34 House Update',
     description: 'Posted a new announcement in the house',
     isUnread: true,
+    imageUrl: 'assets/images/avatars/kuya.png',
   ),
   NotificationItem(
     id: 2,
@@ -28,6 +31,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Birthday Party Update',
     description: 'Shared moments from his birthday celebration',
     isUnread: true,
+    imageUrl: 'assets/images/avatars/allen.png',
   ),
   NotificationItem(
     id: 3,
@@ -35,6 +39,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'New Housemate Entry',
     description: 'Joined the PBB Collab 3.0 house',
     isUnread: true,
+    imageUrl: 'assets/images/avatars/lexi.png',
   ),
   NotificationItem(
     id: 4,
@@ -42,6 +47,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Birthday Cake Mission',
     description: 'Baked a birthday cake for Allen',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/jeo.png',
   ),
   NotificationItem(
     id: 5,
@@ -49,6 +55,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Pinoy Street Swag',
     description: 'Showcased her street swag look',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/gehlee.png',
   ),
   NotificationItem(
     id: 6,
@@ -56,6 +63,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Korean Language Chat',
     description: 'Practiced Korean phrases with Gehlee',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/eugene.png',
   ),
   NotificationItem(
     id: 7,
@@ -63,6 +71,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Housemate Journey',
     description: 'Shared his first impressions inside',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/race.png',
   ),
   NotificationItem(
     id: 8,
@@ -70,6 +79,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Fashion & House Life',
     description: 'Posted an update on settling in',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/victoria.png',
   ),
   NotificationItem(
     id: 9,
@@ -84,6 +94,7 @@ const List<NotificationItem> kSampleNotifications = [
     post: 'Confession Room Talk',
     description: 'Opened up during a talk with Kuya',
     isUnread: false,
+    imageUrl: 'assets/images/avatars/raheel.png',
   ),
   NotificationItem(
     id: 11,
