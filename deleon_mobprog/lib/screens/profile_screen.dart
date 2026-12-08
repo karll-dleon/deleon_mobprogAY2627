@@ -20,18 +20,58 @@ class _ProfileScreenState extends State<ProfileScreen> {
   int _followersCount = 1250;
   final int _followingCount = 340;
 
-  static const String _profileName = 'Karl Andrew L. De Leon';
-  static const String _coverImage =
-      'assets/images/pbb_collab_update_banner.png';
-  static const String _avatarImage = 'assets/images/avatars/allen.png';
+  static const String _profileName = 'Karl De Leon';
+  static const String _coverImage = 'assets/images/bora.png';
+  static const String _avatarImage = 'assets/images/pfp.png';
 
-  static const List<String> _photoItems = [
-    'assets/images/allen_birthday.png',
-    'assets/images/lexi_house_entry.png',
-    'assets/images/gehlee_street_swag.png',
-    'assets/images/race_matias_intro.png',
-    'assets/images/pbb_collab_update_banner.png',
-    'assets/images/owl.jpg',
+  static const List<PostItem> _myProfilePosts = <PostItem>[
+    PostItem(
+      id: 101,
+      author: _profileName,
+      dateLabel: 'Dec 6, 2026',
+      content:
+          'new kicks n fits💸💸',
+      likesCount: 148,
+      commentsCount: 19,
+      sharesCount: 6,
+      hasPlaceholder: false,
+      avatarPath: _avatarImage,
+    ),
+    PostItem(
+      id: 102,
+      author: _profileName,
+      dateLabel: 'Nov 29, 2026',
+      content:
+          'in no particular hurry',
+      likesCount: 215,
+      commentsCount: 27,
+      sharesCount: 11,
+      hasPlaceholder: false,
+      avatarPath: _avatarImage,
+      imagePath: 'assets/images/cubao.png',
+    ),
+    PostItem(
+      id: 103,
+      author: _profileName,
+      dateLabel: 'Nov 18, 2026',
+      content:
+          'here n there',
+      likesCount: 184,
+      commentsCount: 14,
+      sharesCount: 8,
+      hasPlaceholder: false,
+      avatarPath: _avatarImage,
+      imagePath: 'assets/images/parqal.png',
+    ),
+  ];
+
+  static const List<String> _photoItems = <String>[
+    'assets/images/edit.png',
+    'assets/images/sunset.png',
+    'assets/images/back.png',
+    'assets/images/rock.png',
+    'assets/images/bf.png',
+    'assets/images/flatlay.png',
   ];
 
   void _toggleFollow() {
@@ -110,7 +150,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildTabBar() {
-    const List<String> tabs = ['Posts', 'About', 'Photos'];
+    const List<String> tabs = <String>['Posts', 'About', 'Photos'];
 
     return Row(
       children: List.generate(tabs.length, (int index) {
@@ -143,27 +183,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPostsSection() {
-    final List<PostItem> wallPosts = kSamplePosts.take(3).map((PostItem item) {
-      return PostItem(
-        id: item.id,
-        author: _profileName,
-        dateLabel: item.dateLabel,
-        content: item.content,
-        likesCount: item.likesCount,
-        commentsCount: item.commentsCount,
-        sharesCount: item.sharesCount,
-        hasPlaceholder: item.hasPlaceholder,
-        avatarPath: _avatarImage,
-        imagePath: item.imagePath,
-        placeholderLabel: item.placeholderLabel,
-      );
-    }).toList();
-
     return Column(
-      children: wallPosts
-          .map(
-            (PostItem post) => PostCard(postItem: post, showCommentBox: true),
-          )
+      children: _myProfilePosts
+          .map((PostItem post) => PostCard(postItem: post, showCommentBox: true))
           .toList(),
     );
   }
@@ -180,15 +202,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const CustomInformation(
           name: 'Location',
-          post: 'Bulacan & Manila, Philippines',
-          description: 'Paciencia y fe',
+          post: 'Hagonoy, Bulacan',
+          description: 'Bulakenyo',
           icon: Icon(Icons.location_on, color: APP_PRIMARY),
         ),
         const CustomInformation(
           name: 'Interests & Focus',
-          post: 'Flutter, Web & Database Systems',
-          description: 'Building helpful, human-centered software',
-          icon: Icon(Icons.code, color: APP_PRIMARY),
+          post: 'Fashion,Travel & Self-Growth',
+          description: 'Live Love Life',
+          icon: Icon(Icons.interests, color: APP_PRIMARY),
         ),
       ],
     );

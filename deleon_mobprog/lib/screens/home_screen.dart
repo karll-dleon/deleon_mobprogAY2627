@@ -17,8 +17,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<String> _titles = [
     'Konekta',
-    'Notifications',
-    'Karl Andrew L. De Leon',
+    'Alerts',
+    'Karl De Leon',
   ];
 
   static const List<Widget> _screens = [
