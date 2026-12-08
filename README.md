@@ -12,6 +12,8 @@ Laboratory 1 Discussion: In newsfeed_card.dart, hasImage toggles post images on 
 
 Laboratory 2 Discussion: The primary challenge that I encountered while performing and accomplishing this laboratory activity, and the task that I found myself having a hard time with, was ensuring that the images, both for the post and the profile, were properly showing up and displaying in the feed. I overcame this by double-checking the file path and correctly inputting it. 
 
+Laboratory 3 Discussion: There are some challenges that I can think of that I encountered while doing this laboratory activity. The major problem I faced was that my project folder was deleted from the laboratory desktop, which required me to git clone it and check out my latest branch. Another thing that made the work take longer is that my emulator is not working. It is connected, but it is not displaying what it is supposed to; it is simply a black screen with no output at all. As a result, I solved the problem by creating a new emulator or virtual device with a higher API, downloading its image file, configuring it by switching its graphic acceleration from automatic to software, and finally launching it. And, once again, I encountered a minor issue with the image path, which I later resolved by double-checking the file path and correctly entering it. 
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
