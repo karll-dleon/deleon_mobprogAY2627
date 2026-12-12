@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../models/post_item.dart';
+import '../screens/detail_screen.dart';
 import 'custom_info.dart';
 import 'custom_text.dart';
 
@@ -34,6 +35,23 @@ class _PostCardState extends State<PostCard> {
       _isLiked = !_isLiked;
       _likes += _isLiked ? 1 : -1;
     });
+  }
+
+  void _openDetailScreen() {
+    final PostItem item = widget.postItem;
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => DetailScreen(
+          userName: item.author,
+          postContent: item.content,
+          date: item.dateLabel,
+          numOfLikes: _likes,
+          imageUrl: item.imagePath,
+          profileImageUrl: item.avatarPath,
+        ),
+      ),
+    );
   }
 
   Widget _buildAvatar(PostItem item) {
@@ -112,109 +130,117 @@ class _PostCardState extends State<PostCard> {
       color: APP_SURFACE,
       elevation: 1,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
-      child: Padding(
-        padding: EdgeInsets.all(12.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                _buildAvatar(item),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10.r),
+        onTap: _openDetailScreen,
+        child: Padding(
+          padding: EdgeInsets.all(12.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _buildAvatar(item),
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomFont(
+                          text: item.author,
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: APP_TEXT_DARK,
+                        ),
+                        CustomFont(
+                          text: item.dateLabel,
+                          fontSize: 12,
+                          color: APP_TEXT_MUTED,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(Icons.more_horiz, color: APP_TEXT_MUTED, size: 20.sp),
+                ],
+              ),
+              SizedBox(height: 10.h),
+              CustomFont(
+                text: item.content,
+                fontSize: 14,
+                color: APP_TEXT_DARK,
+              ),
+              if (mediaWidget is! SizedBox) ...[
+                SizedBox(height: 10.h),
+                mediaWidget,
+              ],
+              SizedBox(height: 10.h),
+              const Divider(height: 1),
+              SizedBox(height: 6.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  TextButton.icon(
+                    onPressed: _toggleLike,
+                    icon: Icon(
+                      _isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                      size: 18.sp,
+                      color: _isLiked ? APP_PRIMARY : APP_TEXT_MUTED,
+                    ),
+                    label: CustomFont(
+                      text: '$_likes',
+                      fontSize: 13,
+                      color: _isLiked ? APP_PRIMARY : APP_TEXT_MUTED,
+                    ),
+                  ),
+                  Row(
                     children: [
-                      CustomFont(
-                        text: item.author,
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: APP_TEXT_DARK,
+                      Icon(
+                        Icons.chat_bubble_outline,
+                        size: 17.sp,
+                        color: APP_TEXT_MUTED,
                       ),
+                      SizedBox(width: 4.w),
                       CustomFont(
-                        text: item.dateLabel,
-                        fontSize: 12,
+                        text: '${item.commentsCount} Comment',
+                        fontSize: 13,
                         color: APP_TEXT_MUTED,
                       ),
                     ],
                   ),
-                ),
-                Icon(Icons.more_horiz, color: APP_TEXT_MUTED, size: 20.sp),
-              ],
-            ),
-            SizedBox(height: 10.h),
-            CustomFont(text: item.content, fontSize: 14, color: APP_TEXT_DARK),
-            if (mediaWidget is! SizedBox) ...[
-              SizedBox(height: 10.h),
-              mediaWidget,
-            ],
-            SizedBox(height: 10.h),
-            const Divider(height: 1),
-            SizedBox(height: 6.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                TextButton.icon(
-                  onPressed: _toggleLike,
-                  icon: Icon(
-                    _isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
-                    size: 18.sp,
-                    color: _isLiked ? APP_PRIMARY : APP_TEXT_MUTED,
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.share_outlined,
+                        size: 17.sp,
+                        color: APP_TEXT_MUTED,
+                      ),
+                      SizedBox(width: 4.w),
+                      CustomFont(
+                        text: '${item.sharesCount} Share',
+                        fontSize: 13,
+                        color: APP_TEXT_MUTED,
+                      ),
+                    ],
                   ),
-                  label: CustomFont(
-                    text: '$_likes',
-                    fontSize: 13,
-                    color: _isLiked ? APP_PRIMARY : APP_TEXT_MUTED,
-                  ),
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.chat_bubble_outline,
-                      size: 17.sp,
-                      color: APP_TEXT_MUTED,
-                    ),
-                    SizedBox(width: 4.w),
-                    CustomFont(
-                      text: '${item.commentsCount} Comment',
-                      fontSize: 13,
-                      color: APP_TEXT_MUTED,
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.share_outlined,
-                      size: 17.sp,
-                      color: APP_TEXT_MUTED,
-                    ),
-                    SizedBox(width: 4.w),
-                    CustomFont(
-                      text: '${item.sharesCount} Share',
-                      fontSize: 13,
-                      color: APP_TEXT_MUTED,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            if (widget.showCommentBox) ...[
-              SizedBox(height: 8.h),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: APP_BACKGROUND,
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                child: const CustomFont(
-                  text: 'Write a comment...',
-                  fontSize: 12,
-                  color: APP_TEXT_MUTED,
-                ),
+                ],
               ),
+              if (widget.showCommentBox) ...[
+                SizedBox(height: 8.h),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                  decoration: BoxDecoration(
+                    color: APP_BACKGROUND,
+                    borderRadius: BorderRadius.circular(20.r),
+                  ),
+                  child: const CustomFont(
+                    text: 'Write a comment...',
+                    fontSize: 12,
+                    color: APP_TEXT_MUTED,
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

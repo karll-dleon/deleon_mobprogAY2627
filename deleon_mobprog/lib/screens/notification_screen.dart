@@ -22,13 +22,17 @@ class NotificationScreen extends StatelessWidget {
                 post: item.post,
                 description: item.description,
                 imageUrl: item.imageUrl,
-                icon: const Icon(Icons.notifications, color: APP_PRIMARY),
+                icon: const Icon(Icons.person, color: APP_PRIMARY),
               ),
             ),
             if (item.isUnread)
               Padding(
                 padding: EdgeInsets.only(right: 14.w),
-                child: Icon(Icons.circle, size: 10.sp, color: APP_PRIMARY),
+                child: Icon(
+                  Icons.circle,
+                  size: 10.sp,
+                  color: APP_PRIMARY,
+                ),
               ),
           ],
         );
